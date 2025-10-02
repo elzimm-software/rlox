@@ -1,7 +1,7 @@
 use std::fmt::{Display, Formatter};
 mod assign;
 mod binary;
-mod cell;
+mod call;
 mod get;
 mod grouping;
 mod literal;
@@ -27,3 +27,17 @@ pub trait Expr where Self: Display {
 
 type ImplExpr = Box<dyn Expr>;
 
+pub use crate::expr::{
+    assign::Assign,
+    binary::Binary,
+    call::Call,
+    get::Get,
+    grouping::Grouping,
+    literal::Literal,
+    logical::Logical,
+    set::Set,
+    spr::Super,
+    ths::This,
+    unary::Unary,
+    variable::Variable
+};
