@@ -62,7 +62,7 @@ impl Scanner {
         let text = utils::substr(&self.source, self.start, self.current);
         // add token
         self.tokens
-            .push(Token::new(token_type, text, literal, self.line));
+            .push(Token::from(token_type, text, literal, self.line));
     }
 
     // Consume next character if it matches expected

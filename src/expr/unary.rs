@@ -9,7 +9,7 @@ pub struct Unary {
 }
 
 impl Unary {
-    pub fn new(operator: Token, right: ImplExpr) -> Self {
+    pub fn from(operator: Token, right: ImplExpr) -> Self {
         Self {
             operator,
             right,

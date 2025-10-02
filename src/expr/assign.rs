@@ -8,7 +8,7 @@ pub struct Assign {
 }
 
 impl Assign {
-    pub fn new(name: Token, value: ImplExpr) -> Self {
+    pub fn from(name: Token, value: ImplExpr) -> Self {
         Self {
             name,
             value,

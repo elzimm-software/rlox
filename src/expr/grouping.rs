@@ -7,7 +7,7 @@ pub struct Grouping {
 }
 
 impl Grouping {
-    pub fn new(expression: ImplExpr) -> Self {
+    pub fn from(expression: ImplExpr) -> Self {
         Self {
             expression,
         }

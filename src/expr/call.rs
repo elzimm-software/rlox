@@ -9,7 +9,7 @@ pub struct Call {
 }
 
 impl Call {
-    pub fn new(callee: ImplExpr, paren: Token, arguments: Vec<ImplExpr>) -> Self {
+    pub fn from(callee: ImplExpr, paren: Token, arguments: Vec<ImplExpr>) -> Self {
         Self {
             callee,
             paren,

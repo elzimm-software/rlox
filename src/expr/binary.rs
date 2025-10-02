@@ -10,7 +10,7 @@ pub struct Binary {
 }
 
 impl Binary {
-    pub fn new(left: ImplExpr, operator: Token, right: ImplExpr) -> Self {
+    pub fn from(left: ImplExpr, operator: Token, right: ImplExpr) -> Self {
         Self {
             left,
             operator,

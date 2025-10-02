@@ -23,8 +23,8 @@ pub struct Scanner {
 }
 
 impl Scanner {
-    // Construct new scanner for <source>
-    pub fn new(source: &str) -> Self {
+    // Construct new scanner from <source>
+    pub fn from(source: &str) -> Self {
         Self {
             source: source.to_owned(),
             tokens: Vec::new(),
@@ -49,7 +49,7 @@ impl Scanner {
 
         // insert EOF at end
         self.tokens
-            .push(Token::new(EOF, String::from(""), Nil, self.line));
+            .push(Token::from(EOF, String::from(""), Nil, self.line));
     }
 
     // Check if at end of source

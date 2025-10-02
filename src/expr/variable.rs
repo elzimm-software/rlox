@@ -7,7 +7,7 @@ pub struct Variable {
 }
 
 impl Variable {
-    pub fn new(name: Token) -> Self {
+    pub fn from(name: Token) -> Self {
         Self {
             name,
         }

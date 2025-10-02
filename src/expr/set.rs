@@ -9,7 +9,7 @@ pub struct Set {
 }
 
 impl Set {
-    pub fn new(object: ImplExpr, name: Token, value: ImplExpr) -> Self {
+    pub fn from(object: ImplExpr, name: Token, value: ImplExpr) -> Self {
         Self {
             object,
             name,

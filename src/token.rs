@@ -7,6 +7,7 @@ use std::fmt::{Display, Formatter};
 pub enum Literal {
     Number(f32),
     Text(String),
+    Boolean(bool),
     Nil,
 }
 
@@ -18,10 +19,13 @@ impl Display for Literal {
             }
             Literal::Text(s) => {
                 write!(f, "{s}")
+            },
+            Literal::Boolean(b) => {
+                write!(f, "{b}")
             }
             Literal::Nil => {
                 write!(f, "None")
-            }
+            },
         }
     }
 }
@@ -36,7 +40,7 @@ pub struct Token {
 
 impl Token {
     // Constructor
-    pub fn new(token_type: TokenType, lexeme: String, literal: Literal, line: usize) -> Self {
+    pub fn from(token_type: TokenType, lexeme: String, literal: Literal, line: usize) -> Self {
         Self {
             token_type,
             lexeme,

@@ -7,7 +7,7 @@ pub struct This {
 }
 
 impl This {
-    pub fn new(keyword: Token) -> Self {
+    pub fn from(keyword: Token) -> Self {
         Self {
             keyword,
         }

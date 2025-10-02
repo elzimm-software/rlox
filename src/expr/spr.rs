@@ -8,7 +8,7 @@ pub struct Super {
 }
 
 impl Super {
-    pub fn new(keyword: Token, method: Token) -> Self {
+    pub fn from(keyword: Token, method: Token) -> Self {
         Self {
             keyword,
             method,

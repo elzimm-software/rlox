@@ -55,7 +55,7 @@ fn run_prompt() -> io::Result<()> {
 // Execution entrypoint
 fn run(source: &str) {
     // scan into tokens
-    let mut scanner: Scanner = Scanner::new(source);
+    let mut scanner: Scanner = Scanner::from(source);
     scanner.scan_tokens();
     let tokens = scanner.get_tokens();
 

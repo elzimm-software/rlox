@@ -8,7 +8,7 @@ pub struct Get {
 }
 
 impl Get {
-    pub fn new(object: ImplExpr, name: Token) -> Self {
+    pub fn from(object: ImplExpr, name: Token) -> Self {
         Self {
             object,
             name,
