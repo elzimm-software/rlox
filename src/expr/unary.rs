@@ -1,4 +1,5 @@
 use std::fmt::{Display, Formatter};
+use std::ops::Deref;
 use crate::expr::{Expr, ImplExpr};
 use crate::token::Token;
 
@@ -18,7 +19,7 @@ impl Unary {
 
 impl Display for Unary {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        todo!()
+        Self::parenthesize(f, self.operator.get_lexeme(), vec![self.right.deref()])
     }
 }
 

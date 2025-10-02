@@ -1,4 +1,5 @@
 use std::fmt::{Display, Formatter};
+use std::ops::Deref;
 use crate::expr::{Expr, ImplExpr};
 use crate::token::Token;
 
@@ -20,7 +21,7 @@ impl Binary {
 
 impl Display for Binary {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        todo!()
+        Self::parenthesize(f, self.operator.get_lexeme(), vec![self.left.deref(), self.right.deref()])
     }
 }
 

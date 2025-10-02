@@ -16,7 +16,7 @@ impl Literal {
 
 impl Display for Literal {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        todo!()
+        write!(f, "{}", self.value)
     }
 }
 
