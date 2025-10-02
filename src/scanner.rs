@@ -49,7 +49,7 @@ impl Scanner {
 
         // insert EOF at end
         self.tokens
-            .push(Token::new(EOF, String::from(""), None, self.line));
+            .push(Token::new(EOF, String::from(""), Nil, self.line));
     }
 
     // Check if at end of source

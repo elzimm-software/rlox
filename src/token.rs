@@ -7,11 +7,7 @@ use std::fmt::{Display, Formatter};
 pub enum Literal {
     Number(f32),
     Text(String),
-    None,
-}
-
-// Is a syntax tree terminal
-impl Expr for Literal {
+    Nil,
 }
 
 impl Display for Literal {
@@ -23,7 +19,7 @@ impl Display for Literal {
             Literal::Text(s) => {
                 write!(f, "{s}")
             }
-            Literal::None => {
+            Literal::Nil => {
                 write!(f, "None")
             }
         }

@@ -53,7 +53,7 @@ impl Scanner {
 
     // Add token without literal
     pub(crate) fn add_token(&mut self, token_type: TokenType) {
-        self.add_literal(token_type, crate::token::Literal::None);
+        self.add_literal(token_type, crate::token::Literal::Nil);
     }
 
     // Add token with literal
