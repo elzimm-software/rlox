@@ -33,7 +33,6 @@ fn run_file(path: &OsString) -> io::Result<()> {
 fn run_prompt() -> io::Result<()> {
     // open stdin
     let stdin = io::stdin();
-    let mut buffer = String::new();
     // until interrupt signal
     loop {
         // print prompt
@@ -42,6 +41,7 @@ fn run_prompt() -> io::Result<()> {
 
         // read next line
         // returns 0 on interrupt
+        let mut buffer = String::new();
         if stdin.read_line(&mut buffer)? == 0 {
             break;
         }
