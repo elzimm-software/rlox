@@ -53,6 +53,18 @@ impl Token {
     pub fn get_lexeme(&self) -> &str {
         &self.lexeme
     }
+
+    pub fn get_type(&self) -> &TokenType {
+        &self.token_type
+    }
+    
+    pub fn get_literal(&self) -> &Literal {
+        &self.literal
+    }
+    
+    pub fn get_line(&self) -> usize {
+        self.line
+    }
 }
 
 // Is syntax tree terminal
