@@ -63,10 +63,13 @@ fn run(source: &str) {
     scanner.scan_tokens();
     let tokens = scanner.get_tokens();
 
-    // temp print tokens
-    for token in tokens {
-        println!("{}", token);
+    let mut parser = Parser::from(tokens);
+    let expression = parser.parse();
+    if is_error() {
+        return;
     }
+
+    println!("{}", expression.unwrap())
 }
 
 fn main() -> io::Result<()> {
