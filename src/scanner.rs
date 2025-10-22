@@ -105,7 +105,6 @@ impl Scanner {
             }
             // ignored characters
             ' ' | '\r' | '\t' => {}
-
             // newline
             '\n' => self.line += 1,
             // strings
