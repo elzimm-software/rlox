@@ -2,6 +2,8 @@ mod expr;
 mod scanner;
 mod token;
 mod token_type;
+mod parser;
+mod error;
 
 use crate::{error::set_error, scanner::Scanner};
 use std::{
@@ -11,6 +13,8 @@ use std::{
     io::{self, Write},
     process::exit,
 };
+use crate::error::is_error;
+use crate::parser::Parser;
 
 // Reads file at <path> and begins execution
 fn run_file(path: &OsString) -> io::Result<()> {
@@ -19,7 +23,7 @@ fn run_file(path: &OsString) -> io::Result<()> {
     // run from string
     run(&raw);
     // exit if execution error not io error
-    if error::is_error() {
+    if is_error() {
         exit(65);
     }
     Ok(())
@@ -29,7 +33,6 @@ fn run_file(path: &OsString) -> io::Result<()> {
 fn run_prompt() -> io::Result<()> {
     // open stdin
     let stdin = io::stdin();
-    let mut buffer = String::new();
     // until interrupt signal
     loop {
         // print prompt
@@ -38,6 +41,7 @@ fn run_prompt() -> io::Result<()> {
 
         // read next line
         // returns 0 on interrupt
+        let mut buffer = String::new();
         if stdin.read_line(&mut buffer)? == 0 {
             break;
         }
@@ -55,43 +59,17 @@ fn run_prompt() -> io::Result<()> {
 // Execution entrypoint
 fn run(source: &str) {
     // scan into tokens
-    let mut scanner: Scanner = Scanner::new(source);
+    let mut scanner: Scanner = Scanner::from(source);
     scanner.scan_tokens();
     let tokens = scanner.get_tokens();
 
-    // temp print tokens
-    for token in tokens {
-        println!("{}", token);
-    }
-}
-
-// Error handling
-mod error {
-    use std::sync::atomic::{AtomicBool, Ordering};
-
-    // Error flag
-    static HAD_ERROR: AtomicBool = AtomicBool::new(false);
-
-    // Set error flag
-    pub fn set_error(val: bool) {
-        HAD_ERROR.store(val, Ordering::Relaxed);
+    let mut parser = Parser::from(tokens);
+    let expression = parser.parse();
+    if is_error() {
+        return;
     }
 
-    // Get error flag
-    pub fn is_error() -> bool {
-        HAD_ERROR.load(Ordering::Relaxed)
-    }
-
-    // Throw error
-    pub fn error(line: usize, message: &str) {
-        report(line, "", message);
-    }
-
-    // Print report
-    pub fn report(line: usize, location: &str, message: &str) {
-        eprintln!("[line {}] Error {}: {}", line, location, message);
-        set_error(true)
-    }
+    println!("{}", expression.unwrap())
 }
 
 fn main() -> io::Result<()> {

@@ -1,14 +1,16 @@
 use std::fmt::{Display, Formatter};
-use crate::expr::{Expr, ImplExpr};
+use std::ops::Deref;
+use std::rc::Rc;
+use crate::expr::Expr;
 use crate::token::Token;
 
 pub struct Assign {
     name: Token,
-    value: ImplExpr,
+    value: Rc<dyn Expr>,
 }
 
 impl Assign {
-    pub fn new(name: Token, value: ImplExpr) -> Self {
+    pub fn from(name: Token, value: Rc<dyn Expr>) -> Self {
         Self {
             name,
             value,

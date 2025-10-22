@@ -1,14 +1,15 @@
 use std::fmt::{Display, Formatter};
-use crate::expr::{Expr, ImplExpr};
+use std::rc::Rc;
+use crate::expr::Expr;
 use crate::token::Token;
 
 pub struct Get {
-    object: ImplExpr,
+    object: Rc<dyn Expr>,
     name: Token,
 }
 
 impl Get {
-    pub fn new(object: ImplExpr, name: Token) -> Self {
+    pub fn from(object: Rc<dyn Expr>, name: Token) -> Self {
         Self {
             object,
             name,

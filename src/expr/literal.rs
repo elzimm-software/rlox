@@ -7,7 +7,7 @@ pub struct Literal {
 }
 
 impl Literal {
-    pub fn new(value: LiteralToken) -> Self {
+    pub fn from(value: LiteralToken) -> Self {
         Self {
             value,
         }
