@@ -1,15 +1,16 @@
 use std::fmt::{Display, Formatter};
-use crate::expr::{Expr, ImplExpr};
+use std::rc::Rc;
+use crate::expr::Expr;
 use crate::token::Token;
 
 pub struct Call {
-    callee: ImplExpr,
+    callee: Rc<dyn Expr>,
     paren: Token,
-    arguments: Vec<ImplExpr>,
+    arguments: Vec<Rc<dyn Expr>>,
 }
 
 impl Call {
-    pub fn from(callee: ImplExpr, paren: Token, arguments: Vec<ImplExpr>) -> Self {
+    pub fn from(callee: Rc<dyn Expr>, paren: Token, arguments: Vec<Rc<dyn Expr>>) -> Self {
         Self {
             callee,
             paren,

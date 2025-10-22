@@ -1,13 +1,14 @@
-use std::fmt::{write, Display, Formatter};
+use std::fmt::{Display, Formatter};
 use std::ops::Deref;
-use crate::expr::{Expr, ImplExpr};
+use std::rc::Rc;
+use crate::expr::Expr;
 
 pub struct Grouping {
-    expression: ImplExpr,
+    expression: Rc<dyn Expr>,
 }
 
 impl Grouping {
-    pub fn from(expression: ImplExpr) -> Self {
+    pub fn from(expression: Rc<dyn Expr>) -> Self {
         Self {
             expression,
         }
@@ -16,7 +17,7 @@ impl Grouping {
 
 impl Display for Grouping {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        Self::parenthesize(f, "group", vec![self.expression.deref()])
+        Self::parenthesize(f, "group", &[self.expression.deref()])
     }
 }
 
