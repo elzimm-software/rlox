@@ -31,6 +31,7 @@ impl Display for Literal {
 }
 
 // Individual unit of code functionality
+#[derive(Clone)]
 pub struct Token {
     token_type: TokenType,
     lexeme: String,
