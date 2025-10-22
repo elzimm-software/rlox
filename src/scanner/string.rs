@@ -6,7 +6,7 @@ use crate::token_type::TokenType::{IDENTIFIER, STRING};
 
 impl Scanner {
     // String token helper
-    pub(crate) fn string(&mut self) {
+    pub(super) fn string(&mut self) {
         // consume characters until end of string
         while self.peek() != '"' && !self.is_at_end() {
             // if multiline string don't let line go out of sync

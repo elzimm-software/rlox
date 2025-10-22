@@ -4,7 +4,7 @@ use crate::token_type::TokenType::NUMBER;
 
 impl Scanner {
     // Number token helper
-    pub(crate) fn number(&mut self) {
+    pub(super) fn number(&mut self) {
         // Consume characters until end of digit
         while utils::is_digit(self.peek()) {
             self.advance();
