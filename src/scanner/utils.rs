@@ -85,5 +85,26 @@ impl Scanner {
         self.source.chars().nth(self.current).unwrap()
     }
 
-    
+    // Two character lookahead
+    pub(super) fn peek_next(&self) -> char {
+        if self.current + 1 >= self.source.len() {
+            return '\0';
+        }
+        self.source.chars().nth(self.current + 1).unwrap()
+    }
+
+    // Identifier and keyword token helper
+    pub(super) fn identifier(&mut self) {
+        // consume characters until end of identifier
+        while utils::is_alpha_numeric(self.peek()) {
+            self.advance();
+        }
+
+        // get raw
+        let text = utils::substr(&self.source, self.start, self.current);
+        // check if keyword
+        let token_type = KEYWORDS.get(&text).copied().unwrap_or(IDENTIFIER);
+        // create token
+        self.add_token(token_type);
+    } 
 }
